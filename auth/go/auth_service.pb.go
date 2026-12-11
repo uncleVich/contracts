@@ -7,7 +7,6 @@
 package auth
 
 import (
-	_go "github.com/uncleVich/contracts/auth/go"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -365,7 +364,7 @@ func (x *ValidateResponse) GetUserId() uint64 {
 
 type LoginResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TokenPair     *_go.TokenPair         `protobuf:"bytes,1,opt,name=token_pair,json=tokenPair,proto3" json:"token_pair,omitempty"`
+	TokenPair     *TokenPair             `protobuf:"bytes,1,opt,name=token_pair,json=tokenPair,proto3" json:"token_pair,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -400,7 +399,7 @@ func (*LoginResponse) Descriptor() ([]byte, []int) {
 	return file_auth_service_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *LoginResponse) GetTokenPair() *_go.TokenPair {
+func (x *LoginResponse) GetTokenPair() *TokenPair {
 	if x != nil {
 		return x.TokenPair
 	}
@@ -409,7 +408,7 @@ func (x *LoginResponse) GetTokenPair() *_go.TokenPair {
 
 type RefreshResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TokenPair     *_go.TokenPair         `protobuf:"bytes,1,opt,name=token_pair,json=tokenPair,proto3" json:"token_pair,omitempty"`
+	TokenPair     *TokenPair             `protobuf:"bytes,1,opt,name=token_pair,json=tokenPair,proto3" json:"token_pair,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -444,7 +443,7 @@ func (*RefreshResponse) Descriptor() ([]byte, []int) {
 	return file_auth_service_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *RefreshResponse) GetTokenPair() *_go.TokenPair {
+func (x *RefreshResponse) GetTokenPair() *TokenPair {
 	if x != nil {
 		return x.TokenPair
 	}
@@ -487,7 +486,7 @@ const file_auth_service_proto_rawDesc = "" +
 	"\bValidate\x12\x15.auth.ValidateRequest\x1a\x16.auth.ValidateResponse\x125\n" +
 	"\x06Logout\x12\x13.auth.LogoutRequest\x1a\x16.google.protobuf.Empty\x129\n" +
 	"\n" +
-	"DeleteUser\x12\x13.auth.DeleteRequest\x1a\x16.google.protobuf.EmptyB,Z*github.com/uncleVich/auth/pkg/auth/go;authb\x06proto3"
+	"DeleteUser\x12\x13.auth.DeleteRequest\x1a\x16.google.protobuf.EmptyB-Z+github.com/uncleVich/contracts/auth/go;authb\x06proto3"
 
 var (
 	file_auth_service_proto_rawDescOnce sync.Once
@@ -512,7 +511,7 @@ var file_auth_service_proto_goTypes = []any{
 	(*ValidateResponse)(nil), // 6: auth.ValidateResponse
 	(*LoginResponse)(nil),    // 7: auth.LoginResponse
 	(*RefreshResponse)(nil),  // 8: auth.RefreshResponse
-	(*_go.TokenPair)(nil),    // 9: auth.TokenPair
+	(*TokenPair)(nil),        // 9: auth.TokenPair
 	(*emptypb.Empty)(nil),    // 10: google.protobuf.Empty
 }
 var file_auth_service_proto_depIdxs = []int32{
@@ -542,6 +541,7 @@ func file_auth_service_proto_init() {
 	if File_auth_service_proto != nil {
 		return
 	}
+	file_auth_model_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
